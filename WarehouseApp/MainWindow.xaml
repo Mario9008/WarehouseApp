@@ -1,0 +1,31 @@
+﻿<Window x:Class="WarehouseApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Выбор организации" Height="400" Width="500" WindowStartupLocation="CenterScreen">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Button x:Name="OrgButton" Grid.Row="0" Content="Организация" Width="120" HorizontalAlignment="Left" Margin="0,0,0,10" Click="OrgButton_Click"/>
+
+        <TextBlock Grid.Row="1" Text="Список организаций" FontWeight="Bold" Margin="0,0,0,5"/>
+        <ListBox x:Name="OrganizationsListBox" Grid.Row="1" Margin="0,25,0,0" DisplayMemberPath="Name" 
+                 ContextMenuOpening="OrganizationsListBox_ContextMenuOpening">
+            <ListBox.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="Новая организация" Click="NewOrganization_Click"/>
+                    <MenuItem Header="Изменить организацию" Click="EditOrganization_Click"/>
+                    <MenuItem Header="Удалить организацию" Click="DeleteOrganization_Click"/>
+                </ContextMenu>
+            </ListBox.ContextMenu>
+        </ListBox>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <Button Content="Ок" Width="60" Margin="0,0,10,0" Click="OkButton_Click"/>
+            <Button Content="Закрыть" Width="60" Click="CloseButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
